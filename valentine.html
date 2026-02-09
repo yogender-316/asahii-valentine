@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Question for You 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(180deg, #241133, #3b1f5e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Quicksand;
+      color: #f2e9ff;
+      overflow: hidden;
+    }
+
+    .box {
+      text-align: center;
+      background: #ffffff15;
+      padding: 50px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: Pacifico;
+      font-size: 2.6rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      height: 80px;
+      position: relative;
+    }
+
+    button {
+      font-size: 1.1rem;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #b28cff;
+      color: #2b1b3d;
+    }
+
+    /* NO button floats freely on screen */
+    #no {
+      background: #ff6fa5;
+      color: white;
+      position: fixed;
+      left: 60%;
+      top: 55%;
+      transition: left 0.6s ease, top 0.6s ease;
+      animation: drift 3s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0); }
+    }
+
+    .kirby {
+      width: 120px;
+      margin-bottom: 20px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .result {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+    <audio id="bgm" autoplay loop muted playsinline>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9e4c0a8f9e.mp3" type="audio/mpeg">
+</audio>
+
+  <div class="box">
+    <img
+      class="kirby"
+      src="https://media.giphy.com/media/5tmRHwTlHAA9WkVxTU/giphy.gif"
+      alt="Kirby"
+    />
+
+    <h1>Will you be my Valentine, babiegurl? 💜</h1>
+
+    <div class="buttons">
+      <button id="yes">YES 💖</button>
+    </div>
+
+    <div class="result" id="result">
+      YAYYY 😭💜<br>
+      I love you asahiii, always 💕
+    </div>
+  </div>
+
+  <!-- NO button outside box so it can roam freely -->
+  <button id="no">NO 🙃</button>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const result = document.getElementById("result");
+
+// move NO button anywhere on screen
+function moveNoButton() {
+  const padding = 20;
+
+  const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+  const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = `${x}px`;
+  noBtn.style.top = `${y}px`;
+}
+
+// magnet-style repel (desktop)
+document.addEventListener("mousemove", (e) => {
+  const rect = noBtn.getBoundingClientRect();
+  const btnX = rect.left + rect.width / 2;
+  const btnY = rect.top + rect.height / 2;
+
+  const distance = Math.hypot(e.clientX - btnX, e.clientY - btnY);
+
+  if (distance < 140) {
+    moveNoButton();
+  }
+});
+
+// mobile support
+noBtn.addEventListener("touchstart", moveNoButton);
+
+// initial random position
+moveNoButton();
+
+yesBtn.addEventListener("click", () => {
+  result.style.display = "block";
+  yesBtn.style.transform = "scale(1.2)";
+});
+</script>
+<script>
+const bgm = document.getElementById("bgm");
+bgm.volume = 0;
+let started = false;
+
+function startMusic() {
+  if (!started) {
+    bgm.play().then(() => {
+      let v = 0;
+      const fade = setInterval(() => {
+        if (v < 0.4) {
+          v += 0.02;
+          bgm.volume = v;
+        } else {
+          clearInterval(fade);
+        }
+      }, 100);
+    });
+    started = true;
+  }
+}
+
+// first interaction starts music
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("touchstart", startMusic, { once: true });
+</script>
+
+</body>
+</html>

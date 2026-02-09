@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GG Babiegurl 🎯</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  background:#1b102c;
+  color:#e0cfff;
+  font-family:Quicksand;
+  text-align:center;
+}
+.card{
+  max-width:320px;
+  margin:30px auto;
+  background:#2e1a4d;
+  padding:15px;
+  border-radius:20px;
+  animation: slide 1s ease;
+}
+@keyframes slide{
+  from{transform:translateX(-40px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+img{width:100%;border-radius:15px}
+</style>
+</head>
+<body>
+    <audio id="bgm" autoplay loop muted playsinline>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9e4c0a8f9e.mp3" type="audio/mpeg">
+</audio>
+
+<h2>Only posting wins 😌🎮</h2>
+<p>(because my sniper coach deserves credit)</p>
+
+<div class="card">
+  <img src="YOUR_CODM_SS_1">
+  <p>GG bulbul 💜 you literally made me better</p>
+</div>
+
+<div class="card">
+  <img src="YOUR_CODM_SS_2">
+  <p>Not me hitting shots thanks to you 😏</p>
+</div>
+
+<div class="card">
+  <img src="YOUR_CODM_SS_3">
+  <p>Babiegurl taught me sniping & stole my heart</p>
+</div>
+
+<div class="card">
+  <img src="YOUR_CODM_SS_4">
+  <p>Thanks for carrying AND teaching me 🎯💜</p>
+</div>
+
+<img src="https://media.giphy.com/media/vFKqnCdLPNOKc/giphy.gif" width="120">
+
+<br><br>
+<a href="index.html" style="color:#b28cff">← back to you</a>
+<script>
+const bgm = document.getElementById("bgm");
+bgm.volume = 0;
+let started = false;
+
+function startMusic() {
+  if (!started) {
+    bgm.play().then(() => {
+      let v = 0;
+      const fade = setInterval(() => {
+        if (v < 0.4) {
+          v += 0.02;
+          bgm.volume = v;
+        } else {
+          clearInterval(fade);
+        }
+      }, 100);
+    });
+    started = true;
+  }
+}
+
+// first interaction starts music
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("touchstart", startMusic, { once: true });
+</script>
+
+</body>
+</html>

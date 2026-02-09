@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <title>For My Asahiii 💜</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #2b1b3d, #3a235f);
+        color: #e9d8ff;
+        font-family: Quicksand;
+        text-align: center;
+        overflow: hidden;
+      }
+      h1 {
+        font-family: Pacifico;
+        font-size: 3rem;
+        margin-top: 60px;
+      }
+      .kirby {
+        width: 150px;
+        cursor: pointer;
+        animation: float 4s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+      .btn {
+        display: inline-block;
+        margin: 15px;
+        padding: 12px 25px;
+        border-radius: 30px;
+        background: #b28cff;
+        color: #2b1b3d;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .popup {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        color: #7b3fe4;
+        padding: 25px 35px;
+        border-radius: 25px;
+        font-size: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <audio id="bgm" autoplay loop muted playsinline>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9e4c0a8f9e.mp3" type="audio/mpeg">
+</audio>
+
+
+    <h1>Hi my babiegurl 💜</h1>
+    <p>I made this just for you, darlin 🥺</p>
+
+    <img
+      src="https://media.giphy.com/media/5tmRHwTlHAA9WkVxTU/giphy.gif"
+      class="kirby"
+      onclick="love()"
+    />
+
+    <div class="popup" id="p">I love you asahiii 💜</div>
+
+    <br /><br />
+    <a class="btn" href="codm.html">🎮 CODM Moments</a>
+    <a class="btn" href="letter.html">💌 For You</a>
+    <a class="btn" href="surprise.html">🎀 Surprise</a>
+    <a class="btn" href="valentine.html">💘 One Question (Your Last step) </a>
+
+    <script>
+      function love() {
+        const p = document.getElementById("p");
+        p.style.display = "block";
+        setTimeout(() => (p.style.display = "none"), 2000);
+      }
+    </script>
+    <script>
+      const bgm = document.getElementById("bgm");
+      bgm.volume = 0;
+      let started = false;
+
+      function startMusic() {
+        if (!started) {
+          bgm.play().then(() => {
+            let v = 0;
+            const fade = setInterval(() => {
+              if (v < 0.4) {
+                v += 0.02;
+                bgm.volume = v;
+              } else {
+                clearInterval(fade);
+              }
+            }, 100);
+          });
+          started = true;
+        }
+      }
+
+      // first interaction starts music
+      document.addEventListener("click", startMusic, { once: true });
+      document.addEventListener("touchstart", startMusic, { once: true });
+    </script>
+  </body>
+</html>

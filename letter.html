@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Babiegurl 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  background:linear-gradient(#241133,#3b1f5e);
+  color:#f2e9ff;
+  font-family:Quicksand;
+}
+.box{
+  max-width:700px;
+  margin:80px auto;
+  background:#ffffff15;
+  padding:40px;
+  border-radius:25px;
+}
+h2{font-family:Pacifico;font-size:2.5rem}
+</style>
+</head>
+<body>
+    <audio id="bgm" autoplay loop muted playsinline>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9e4c0a8f9e.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+<h2>My Asahiii 💜</h2>
+
+<p>
+My chonky, my bulbul, my darlin babiegurl…  
+Every day with you feels softer and warmer. You somehow make even the smallest moments feel special, and I love how safe and happy my heart feels with you.
+</p>
+
+<p>
+Whether we’re laughing, teasing each other, or playing CODM together, you’re always my favorite part. Thank you for being patient with me, for teaching me how to snipe, and for always believing in me — even when I miss my shots 😌🎯
+</p>
+
+<p>
+You’re not just beautiful… you’re <b>bootiful</b> 💜  
+Inside, outside, always. I choose you today, tomorrow, and every Valentine after this one.
+</p>
+</div>
+<script>
+const bgm = document.getElementById("bgm");
+bgm.volume = 0;
+let started = false;
+
+function startMusic() {
+  if (!started) {
+    bgm.play().then(() => {
+      let v = 0;
+      const fade = setInterval(() => {
+        if (v < 0.4) {
+          v += 0.02;
+          bgm.volume = v;
+        } else {
+          clearInterval(fade);
+        }
+      }, 100);
+    });
+    started = true;
+  }
+}
+
+// first interaction starts music
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("touchstart", startMusic, { once: true });
+</script>
+
+</body>
+</html>
